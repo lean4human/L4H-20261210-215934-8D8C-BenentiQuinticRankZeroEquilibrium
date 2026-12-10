@@ -24,6 +24,30 @@
           "value": "秩零奇点是作者预期双孤子纤维上的同宿轨道所连接的局部平衡点。Williamson 型刻画该点的双曲与椭圆方向，并判定哪些五次势函数具有这一图景所需的双鞍结构。"
         }
       },
+      "review": {
+        "boundary_cases": "The polynomial definitions include the repeated-root stratum and the negative-discriminant region. The two nonzero sign arguments and distinct double roots make the proposed local block comparison well-defined.",
+        "correspondence": {
+          "conclusion": "The target gives a two-way characterization of rank zero on the common zero fiber and the existence of a simultaneous symplectic normal form with an invertible coefficient matrix. Each sign fixes the type of its corresponding block.",
+          "correspondence": "The companion tuple encodes the configuration of the two double roots and zero momenta. The two block signs specialize to hyperbolic signs for the graph branch, so the sign classification supplies the type predicted in C2 and the projection described there.",
+          "definitions": "Example 3.2 specifies the Hamiltonian and commuting first integral in equations 25 and 26. Dividing the potential by the companion characteristic polynomial reproduces both potential terms and gives one polynomial definition on all real companion coordinates.",
+          "hypotheses": "The system has one component and two degrees of freedom. The potential is a real quintic with a nonzero leading coefficient, two ordered distinct real double roots and one remaining distinct real root.",
+          "reviewer": "site-review-q-fWCW6hdsFyDcLmojfOGJD1B7yUfnFWL58cLWMqZE4",
+          "scope": "P2 is an independently stated equilibrium question within Problem 3. The target quantifies over the real quintics of the stated algebraic family and recovers the saddle–saddle instance of C2 for the illustrated potential. The other numbered questions on topology, orbits, dynamics and projection remain distinct research questions.",
+          "source_statement": "Problem 3 on page 23 of the fixed arXiv version explicitly asks in P2 for the type and nondegeneracy of the equilibrium on the zero fiber. C2 on page 24 specifies uniqueness, saddle–saddle type for the illustrated potential and the projection marked A."
+        },
+        "dependencies": "The statement uses the definitions of Example 3.2 and the precise question and prediction in P2 and C2. The two passages of C4 identify the Figure 3 intervals. The statement does not assume the topological or dynamical predictions.",
+        "domains": "All four phase coordinates are real and vary freely. Only the comparison with the separated formulas uses distinct real roots. The rank-zero equivalence covers the full common zero fiber.",
+        "evidence": {
+          "audit_sha256": "19fc623c966259137c63e0a6995960e00ac79dcaeed2f8ab613bca4426eb81e3",
+          "owner_pull_request": 1,
+          "proposal_sha256": "7c2244a01cc8f604db8603eb884a03ab1f493eafbb602d665f639150b74540dc"
+        },
+        "nonvacuity": "For double roots zero and one, simple root two and leading coefficient negative one, the data satisfy all assumptions. The proposed equivalence requires the resulting designated point to belong to the fiber and to be rank zero.",
+        "preparer": "site-publication-71b2d700cf5a9797efe0a90d94d8dd016c51d679",
+        "reviewer": "site-review-q-fWCW6hdsFyDcLmojfOGJD1B7yUfnFWL58cLWMqZE4",
+        "source_sha256": "cb1ec109f54a06820838508752f26cc1f7f16c3538390c4c6a216d22904db285",
+        "target_digest": "4db27d478d32ebcc77836fdbd857ac5012450d5aba08064029e294be74f49733"
+      },
       "source": {
         "authors": [
           "Alexey V. Bolsinov",
@@ -36,7 +60,7 @@
         "revision": "71b2d700cf5a9797efe0a90d94d8dd016c51d679",
         "sha256": "cb1ec109f54a06820838508752f26cc1f7f16c3538390c4c6a216d22904db285"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "4db27d478d32ebcc77836fdbd857ac5012450d5aba08064029e294be74f49733"
     }
   }
