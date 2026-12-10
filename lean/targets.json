@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-215934-8D8C-BenentiQuinticRankZeroEquilibrium",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Determine all rank-zero equilibria on $X$ and classify their nondegeneracy and Williamson type. C2 predicts a unique saddle–saddle equilibrium for the potential illustrated in Figure 3.\n\nProve the following classification of the stated quintic family. The only rank-zero equilibrium on $X$ is $(u,v,p_u,p_v)=(a+b,ab,0,0)$. In linear symplectic coordinates $(q_a,q_b,\\pi_a,\\pi_b)$ on the tangent space there, the quadratic parts of $H$ and $F$ are two linearly independent combinations of\n$$E_a=\\tfrac12(\\pi_a^2-\\varepsilon_a q_a^2),\\qquad E_b=\\tfrac12(\\pi_b^2-\\varepsilon_b q_b^2),\\qquad\n\\varepsilon_a=\\operatorname{sgn}\\bigl(k(a-c)\\bigr),\\qquad \\varepsilon_b=\\operatorname{sgn}\\bigl(k(b-c)\\bigr).$$\nEach positive sign gives one hyperbolic block and each negative sign gives one elliptic block. This yields the saddle–saddle type in the Figure 3 case, where the two double roots are approached through intervals of real separated motion.",
+          "title": "Rank-zero equilibrium of the Benenti quintic zero fiber",
+          "value": "The rank-zero singularity is the local equilibrium from which the authors expect the homoclinic trajectories of the two-soliton fiber to emerge. Its Williamson type identifies all local hyperbolic and elliptic directions and shows which quintic potentials have the saddle configuration required by that picture."
+        },
+        "zh": {
+          "statement": "求出 $X$ 上的全部秩零平衡点，并判定其非退化性和 Williamson 型。原文 C2 猜想，图 3 所示势函数对应的纤维恰有一个鞍–鞍型平衡点。\n\n证明对上述五次势函数族成立的分类。$X$ 上唯一的秩零平衡点为 $(u,v,p_u,p_v)=(a+b,ab,0,0)$。在该点切空间上的某组线性辛坐标 $(q_a,q_b,\\pi_a,\\pi_b)$ 下，$H$ 和 $F$ 的二次部分是下列两个二次型的线性无关组合\n$$E_a=\\tfrac12(\\pi_a^2-\\varepsilon_a q_a^2),\\qquad E_b=\\tfrac12(\\pi_b^2-\\varepsilon_b q_b^2),\\qquad\n\\varepsilon_a=\\operatorname{sgn}\\bigl(k(a-c)\\bigr),\\qquad \\varepsilon_b=\\operatorname{sgn}\\bigl(k(b-c)\\bigr).$$\n每个正号对应一个双曲块，每个负号对应一个椭圆块。图 3 中两个二重根均可由实分离运动所在的区间趋近，故为鞍–鞍型。",
+          "title": "Benenti 五次势系统零纤维的秩零平衡点",
+          "value": "秩零奇点是作者预期双孤子纤维上的同宿轨道所连接的局部平衡点。Williamson 型刻画该点的双曲与椭圆方向，并判定哪些五次势函数具有这一图景所需的双鞍结构。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Alexey V. Bolsinov",
+          "Andrey Yu. Konyaev",
+          "Vladimir S. Matveev"
+        ],
+        "locator": "Section 3, Example 3.2, Problem 3, P2 on p. 23 and C2 on p. 24. Equations (25) and (26) on p. 22.",
+        "path": "README.md",
+        "prior_credit": "Bolsinov, Konyaev and Matveev ask for the equilibrium type in P2 and predict uniqueness and saddle–saddle type in C2 for the illustrated potential. The two-sign formulation records the type throughout the real quintic family stated in Example 3.2.",
+        "revision": "71b2d700cf5a9797efe0a90d94d8dd016c51d679",
+        "sha256": "cb1ec109f54a06820838508752f26cc1f7f16c3538390c4c6a216d22904db285"
+      },
+      "state": "preparing",
+      "target_digest": "4db27d478d32ebcc77836fdbd857ac5012450d5aba08064029e294be74f49733"
+    }
+  }
 }
