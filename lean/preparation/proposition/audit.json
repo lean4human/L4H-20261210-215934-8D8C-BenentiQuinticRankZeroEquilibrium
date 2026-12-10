@@ -1,0 +1,133 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "This global phase description includes companion coordinates with a repeated characteristic root and with a negative discriminant.",
+      "clause": "real-phase-space-and-symplectic-form",
+      "conclusion": "The two positive and two negative bilinear terms evaluate the canonical symplectic form in the same coordinate ordering as the manuscript.",
+      "definitions": "The coordinate ordering is configuration first and momentum second. The alternating form pairs the first with the third component and the second with the fourth.",
+      "dependencies": "The companion coordinates on PDF pages 22 and 23 and their covector transformation give the canonical ordering used in the target.",
+      "hypotheses": "Example 3.2 fixes the single component BKM system with two degrees of freedom. Choosing global companion coordinates identifies the cotangent bundle with real four-space.",
+      "nonvacuity": "Every real coordinate tuple defines a phase point, including the tuple with all components zero. The standard alternating form is nondegenerate.",
+      "quantifiers": "The phase coordinate type allows four independently varying real numbers. The symplectic pairing is specified on every ordered pair of tangent vectors.",
+      "scope_and_credit": "The underlying Hamiltonian system and its companion coordinates come from Example 3.2 by Bolsinov, Konyaev and Matveev.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The leading coefficient may have either sign. The simple root may lie below, between or above the double roots, subject to distinctness.",
+      "clause": "quintic-parameters",
+      "conclusion": "Under these hypotheses the potential has degree five and the specified multiplicities. Conversely, two distinct real double roots of a real quintic leave a real linear factor.",
+      "definitions": "The local potential is the leading coefficient times the product of the squared linear factors at both double roots and the linear factor at the remaining root.",
+      "dependencies": "The factorization records the polynomial condition immediately before Problem 3 on page 23 of the fixed version.",
+      "hypotheses": "The leading coefficient is nonzero, the double roots are strictly ordered, and the remaining root differs from each of them.",
+      "nonvacuity": "Choosing the double roots zero and one, simple root two and leading coefficient negative one gives an admissible instance.",
+      "quantifiers": "For every real leading coefficient and all three real roots, the target is asserted under the recorded nonzero, ordering and distinctness conditions.",
+      "scope_and_credit": "The article specifies two double roots. The target orders the real double roots and makes the remaining parameters explicit for the type classification requested by P2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The monic division includes repeated and nonreal roots of the divisor. The same two coefficients define the potentials there.",
+      "clause": "polynomial-division",
+      "conclusion": "The coefficient of degree one gives the function named A in the manuscript, and the coefficient of degree zero gives the function named B.",
+      "definitions": "Division is by the monic quadratic whose linear coefficient is minus the first companion coordinate and whose constant is the second companion coordinate.",
+      "dependencies": "For distinct real separated roots, evaluating the remainder at each reproduces the potential values in equations 25 and 26. Polynomial division expresses the smooth extension described on page 23.",
+      "hypotheses": "The divisor is monic of degree two for every configuration. Both remainder coefficients are well-defined for all of these configurations.",
+      "nonvacuity": "For the configuration associated to the two double roots, their monic product divides the quintic and both remainder coefficients vanish.",
+      "quantifiers": "The remainder is defined for every real configuration and for the polynomial supplied to the companion formulas.",
+      "scope_and_credit": "The remainder is an algebraic expression of the companion potentials of the three paper authors, introduced here to state the target globally.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The extension uses polynomial coefficients in the companion coordinates and is defined also where the denominators of the separated formulas vanish.",
+      "clause": "hamiltonian-and-first-integral",
+      "conclusion": "The kinetic contributions and both potential signs coincide with the companion formulas on page 23. In the separated chart the equations give each squared momentum minus its potential, divided by two.",
+      "definitions": "The Hamiltonian has two negative kinetic terms and subtracts half the linear remainder coefficient. The first integral takes half of its full kinetic expression minus the constant remainder coefficient.",
+      "dependencies": "Equations 25 and 26 are solved from the two Stäckel relations. The explicit companion momenta substitution on page 23 fixes all mixed terms and signs.",
+      "hypotheses": "The cotangent change of variables uses the sum and product of the two separation coordinates and the corresponding transpose Jacobian on momenta.",
+      "nonvacuity": "At the specified root pair and zero momenta, both remainders vanish and the stated maps simultaneously have value zero.",
+      "quantifiers": "Both maps are functions of the same real phase tuple and quintic potential. Their common energy level in the target is fixed at zero.",
+      "scope_and_credit": "The functions are those of Example 3.2. Their Poisson commutation is part of that source setting and the target classifies their joint critical point.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The repeated-root and negative-discriminant strata are explicitly admitted by the manuscript. The distinguished point itself has positive discriminant because the double roots differ.",
+      "clause": "separated-chart-and-extension",
+      "conclusion": "The two explicit functions extend the separated formulas and classify the joint critical points without imposing a positive-discriminant condition on the quantifier.",
+      "definitions": "The companion basis uses the root sum and product and the paired momentum pullback. Its polynomial potentials are computed by the two coefficients of the monic remainder.",
+      "dependencies": "The cancellation and symmetry cited on page 23 establish that the companion potentials extend through the diagonal. The polynomial remainder implements this extension.",
+      "hypotheses": "The separated formula comparison uses distinct real coordinates. The global definitions and the quantified rank-zero claim use every real companion coordinate.",
+      "nonvacuity": "Repeated-root geometry occurs at the configuration with both coordinates zero, and negative discriminant occurs at zero first coordinate and unit second coordinate.",
+      "quantifiers": "The equivalence concerning the rank-zero set ranges over all phase points. The separated chart itself uses a pair of distinct real roots.",
+      "scope_and_credit": "The distinction between the diagonal chart and the global companion formulation follows Example 3.2 and retains the whole zero fiber in P2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The coordinate derivatives refer to the global companion formulas even on the discriminant locus. No division by the difference of separated roots enters the predicate.",
+      "clause": "zero-fiber-and-rank-zero",
+      "conclusion": "The predicate represents the joint zero level together with simultaneous vanishing of both differentials, the rank-zero condition for the momentum map.",
+      "definitions": "The first pair of conjuncts fixes the two zero values. A one-variable derivative along each coordinate line is used to read the corresponding component of each differential.",
+      "dependencies": "The momentum-map zero fiber is defined on page 22 and restated in P1. P2 and the parenthetical description in C2 specify the rank-zero equilibrium.",
+      "hypotheses": "The polynomial companion formulas give smooth functions of phase coordinates. For smooth functions the coordinate components determine the full differential.",
+      "nonvacuity": "The double-root configuration with momenta zero lies on the fiber. Its rank-zero condition is an explicit obligation of the reverse implication in the final equivalence.",
+      "quantifiers": "Membership is tested at an arbitrary real phase point. The last conjunct ranges over all four canonical coordinate directions for both functions.",
+      "scope_and_credit": "The target keeps the specified two integrals and their simultaneous zero level. This is the equilibrium condition asked about by the three authors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The forward implication covers repeated-root and negative-discriminant configurations. The candidate has distinct separated roots at the specified configuration.",
+      "clause": "existence-and-uniqueness",
+      "conclusion": "The forward implication forces every rank-zero point on the fiber to be the distinguished point. The reverse implication asserts that this point indeed belongs to the rank-zero set.",
+      "definitions": "The distinguished point uses the sum and product of the two double roots in the configuration slots and zero in both momentum slots.",
+      "dependencies": "C2 explicitly predicts exactly one rank-zero equilibrium. The point identified as A in Figure 4 lies at the two constant root lines for the double roots as described in C4.",
+      "hypotheses": "The two distinct real double roots supply the configuration and the common zero level supplies the two energy constraints.",
+      "nonvacuity": "The distinguished real four-tuple exists for all permitted parameters. Its membership in the rank-zero set is required by the reverse direction.",
+      "quantifiers": "For each admissible quintic and every phase point the final proposition states a two-way equivalence, fixing existence and uniqueness in a single obligation.",
+      "scope_and_credit": "The original P2 asks for equilibrium type and C2 records uniqueness and the configuration projection. The target supplies a coordinate expression for that point.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The root and leading coefficient assumptions keep both sign parameters nonzero and the two mode energies nondegenerate. The claim includes mixed elliptic and hyperbolic types when the signs differ.",
+      "clause": "simultaneous-williamson-form",
+      "conclusion": "The two quadratic parts span the two independent mode energies. This expresses the nondegenerate Williamson normal form of the rank-zero singularity.",
+      "definitions": "The quadratic part is half the Hessian evaluation. The changes of variables preserve the canonical form and both mode energies use disjoint canonical coordinate pairs.",
+      "dependencies": "The separated equations on page 22 express the two separation energies as combinations of the given integrals. At their shared critical point the quadratic-combination matrix takes the respective double-root values.",
+      "hypotheses": "The simultaneous coefficient matrix must have nonzero determinant. The definition uses the same linear change for both integral Hessians at the distinguished point.",
+      "nonvacuity": "The two mode energies are independent because each uses its own pair. The separated chart at the distinguished point uses the distinct double roots, making the two Stäckel rows independent there.",
+      "quantifiers": "The target requires the existence of one real linear equivalence and four scalar coefficients. Preservation of the form and the two quadratic identities hold for all indicated tangent vectors.",
+      "scope_and_credit": "P2 directly asks for type and nondegeneracy. The normal form expresses that requested type in standard symplectic coordinates and uses the source Hamiltonians.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero sign would give a degenerate block. The parameter constraints exclude that boundary for each of the two roots.",
+      "clause": "block-signs",
+      "conclusion": "A positive argument gives one indefinite hyperbolic block, and a negative argument gives one positive definite elliptic block. The final call supplies the two corresponding products.",
+      "definitions": "For a nonzero argument the Lean sign branch equals the ordinary sign. In each mode the sign is subtracted times the square of the corresponding configuration coordinate.",
+      "dependencies": "The local quadratic coefficient of the polynomial at either double root is the leading coefficient times its difference with the simple root times the positive square of the distance to the other double root.",
+      "hypotheses": "The coefficient is nonzero and the simple root is distinct from both double roots, so each sign argument is nonzero.",
+      "nonvacuity": "For ordered roots zero and one and simple root two, taking the leading coefficient negative gives both hyperbolic blocks, while a positive leading coefficient gives two elliptic blocks.",
+      "quantifiers": "For every permitted parameter tuple the normal forms use the two stated sign evaluations at the corresponding double roots.",
+      "scope_and_credit": "The sign rule is the concrete classification of P2 across the root configurations described by the polynomial condition in Example 3.2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The specialization uses neighboring real separated points at each double root. It leaves the statement of uniqueness on the entire companion-space zero fiber in force.",
+      "clause": "figure-three-case",
+      "conclusion": "Nonnegative potential on those punctured intervals makes both nonzero local signs positive. The two blocks then give the saddle–saddle type of C2.",
+      "definitions": "On the zero level in separated coordinates each squared momentum equals the potential at its corresponding root coordinate. The two relevant signs measure the potential near the two double roots.",
+      "dependencies": "C2 describes the equilibrium type on page 24. C4 identifies the graph branch via its separated coordinate ranges, used only for identifying the sign case.",
+      "hypotheses": "The Figure 3 branch is read from the two near-root intervals described on page 24 under C4. Only the interval signs enter the specialization.",
+      "nonvacuity": "With both double roots below the simple root and negative leading coefficient the quintic is positive away from the double roots on the intervals to the left of the simple root.",
+      "quantifiers": "The sign formula is general for the assumed family, and its double hyperbolic specialization applies to the graph branch with real separated motion near both double roots.",
+      "scope_and_credit": "The authors propose C2 for the illustrated example. The frozen sign classification gives its type consequence and does not require the existence or topology of C4 orbits as a hypothesis.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "7c2244a01cc8f604db8603eb884a03ab1f493eafbb602d665f639150b74540dc",
+  "repository": "lean4human/L4H-20261210-215934-8D8C-BenentiQuinticRankZeroEquilibrium",
+  "reviewer_operation": "site-review-q-fWCW6hdsFyDcLmojfOGJD1B7yUfnFWL58cLWMqZE4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen statement and assumptions retain the full equilibrium question in P2, with the system and zero fiber fixed by Example 3.2. The target specifies the common rank-zero condition, requires equivalence to equality with the specified point, and requires simultaneous nondegenerate Williamson form with both signs. For the branch described beside Figure 3 and in C4, those signs give the saddle–saddle prediction of C2 and the two separated root values locate its projection A. These are the existence, uniqueness, location and type obligations of the selected equilibrium question.",
+  "source_digest": "cb1ec109f54a06820838508752f26cc1f7f16c3538390c4c6a216d22904db285",
+  "target_id": "proposition"
+}

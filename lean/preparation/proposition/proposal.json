@@ -1,0 +1,131 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Consider Example 3.2 with $n=1$ and $N=2$ on the full real cotangent bundle $T^*\\mathbb R^2$, with canonical companion coordinates $(u,v,p_u,p_v)$ and symplectic form $du\\wedge dp_u+dv\\wedge dp_v$.",
+      "id": "real-phase-space-and-symplectic-form",
+      "lean_fragment": "let symplecticForm (z w : Phase) : ℝ :=\n    z 0 * w 2 + z 1 * w 3 - z 2 * w 0 - z 3 * w 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $R$ be a real polynomial of degree five with two distinct real double roots. Write\n$$R(s)=k(s-a)^2(s-b)^2(s-c),\\qquad k\\ne0,\\quad a<b,\\quad c\\notin\\{a,b\\}.$$\nThe order $a<b$ labels the double roots.",
+      "id": "quintic-parameters",
+      "lean_fragment": "∀ k a b c : ℝ, k ≠ 0 → a < b → c ≠ a → c ≠ b →\n    let R := potential k a b c",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $A(u,v)s+B(u,v)$ be the remainder of $R(s)$ upon division by $s^2-us+v$.",
+      "id": "polynomial-division",
+      "lean_fragment": "let separationRemainder (R : Polynomial ℝ) (u v : ℝ) : Polynomial ℝ :=\n    R.modByMonic (Polynomial.X ^ 2 - Polynomial.C u * Polynomial.X + Polynomial.C v)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Define the companion-coordinate extensions of the Hamiltonian and its commuting first integral by\n$$H=-p_up_v-\\tfrac12up_v^2-\\tfrac12 A(u,v),\\qquad F=\\tfrac12\\bigl(p_u^2+2up_up_v+(u^2-v)p_v^2-B(u,v)\\bigr).$$",
+      "id": "hamiltonian-and-first-integral",
+      "lean_fragment": "let hamiltonian (R : Polynomial ℝ) (z : Phase) : ℝ :=\n    -z 2 * z 3 - z 0 * (z 3)^2 / 2 -\n      (separationRemainder R (z 0) (z 1)).coeff 1 / 2\n\n  let firstIntegral (R : Polynomial ℝ) (z : Phase) : ℝ :=\n    ((z 2)^2 + 2 * z 0 * z 2 * z 3 + ((z 0)^2 - z 1) * (z 3)^2 -\n      (separationRemainder R (z 0) (z 1)).coeff 0) / 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "These give equations (25) and (26) in the separated chart $u=x+y$, $v=xy$, $p_x=p_u+yp_v$, $p_y=p_u+xp_v$ with $x\\ne y$. The polynomial formulas define both functions on the entire real phase space, including $u^2=4v$ and $u^2<4v$.",
+      "id": "separated-chart-and-extension",
+      "lean_fragment": "(∀ z : Phase, rankZeroOnFiber R z ↔ z = doubleRootPoint a b)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Set $X=\\{H=F=0\\}$. A rank-zero equilibrium on $X$ is a point in $X$ where $dH=dF=0$.",
+      "id": "zero-fiber-and-rank-zero",
+      "lean_fragment": "let coordinateDerivative (f : Phase → ℝ) (i : Fin 4) (z : Phase) : ℝ :=\n    deriv (fun t : ℝ => f (fun j => z j + (if j = i then t else 0))) 0\n\n  let rankZeroOnFiber (R : Polynomial ℝ) (z : Phase) : Prop :=\n    hamiltonian R z = 0 ∧ firstIntegral R z = 0 ∧\n      ∀ i : Fin 4, coordinateDerivative (hamiltonian R) i z = 0 ∧\n        coordinateDerivative (firstIntegral R) i z = 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The only rank-zero equilibrium on $X$ is $(u,v,p_u,p_v)=(a+b,ab,0,0)$.",
+      "id": "existence-and-uniqueness",
+      "lean_fragment": "(∀ z : Phase, rankZeroOnFiber R z ↔ z = doubleRootPoint a b)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In linear symplectic coordinates $(q_a,q_b,\\pi_a,\\pi_b)$ on the tangent space there, the quadratic parts of $H$ and $F$ are two linearly independent combinations of\n$$E_a=\\tfrac12(\\pi_a^2-\\varepsilon_a q_a^2),\\qquad E_b=\\tfrac12(\\pi_b^2-\\varepsilon_b q_b^2),\\qquad\n\\varepsilon_a=\\operatorname{sgn}\\bigl(k(a-c)\\bigr),\\qquad \\varepsilon_b=\\operatorname{sgn}\\bigl(k(b-c)\\bigr).$$",
+      "id": "simultaneous-williamson-form",
+      "lean_fragment": "let quadraticPart (f : Phase → ℝ) (z w : Phase) : ℝ :=\n    (Finset.sum (Finset.univ : Finset (Fin 4)) (fun i =>\n      Finset.sum (Finset.univ : Finset (Fin 4)) (fun j =>\n        coordinateDerivative (coordinateDerivative f i) j z * w i * w j))) / 2\n\n  let modeEnergy (sign q p : ℝ) : ℝ :=\n    (p^2 - sign * q^2) / 2\n\n  let hasWilliamsonForm (R : Polynomial ℝ) (z : Phase) (signA signB : ℝ) : Prop :=\n    ∃ (linearChange : Phase ≃ₗ[ℝ] Phase) (hA hB fA fB : ℝ),\n      (∀ x y, symplecticForm (linearChange x) (linearChange y) = symplecticForm x y) ∧\n      hA * fB - hB * fA ≠ 0 ∧\n      ∀ w : Phase,\n        let energyA := modeEnergy signA (w 0) (w 2)\n        let energyB := modeEnergy signB (w 1) (w 3)\n        quadraticPart (hamiltonian R) z (linearChange w) = hA * energyA + hB * energyB ∧\n        quadraticPart (firstIntegral R) z (linearChange w) = fA * energyA + fB * energyB",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$E_a=\\tfrac12(\\pi_a^2-\\varepsilon_a q_a^2),\\qquad E_b=\\tfrac12(\\pi_b^2-\\varepsilon_b q_b^2),\\qquad\n\\varepsilon_a=\\operatorname{sgn}\\bigl(k(a-c)\\bigr),\\qquad \\varepsilon_b=\\operatorname{sgn}\\bigl(k(b-c)\\bigr).$$\nEach positive sign gives one hyperbolic block and each negative sign gives one elliptic block.",
+      "id": "block-signs",
+      "lean_fragment": "let modeSign (r : ℝ) : ℝ := if 0 < r then 1 else -1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "This yields the saddle–saddle type in the Figure 3 case, where the two double roots are approached through intervals of real separated motion.",
+      "id": "figure-three-case",
+      "lean_fragment": "hasWilliamsonForm R (doubleRootPoint a b)\n        (modeSign (k * (a - c))) (modeSign (k * (b - c)))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-71b2d700cf5a9797efe0a90d94d8dd016c51d679",
+  "reading": {
+    "en": {
+      "contribution": "The target identifies the unique rank-zero equilibrium over the full real cotangent phase space. It gives a joint symplectic normal form for the two quadratic parts, with one sign for each double root and a double hyperbolic specialization for the illustrated potential.",
+      "credit": "Alexey V. Bolsinov, Andrey Yu. Konyaev and Vladimir S. Matveev pose this question in Example 3.2, Problem 3, item P2, and state the associated uniqueness and type prediction in C2 of their 2026 preprint.",
+      "motivation": "The authors ask which kind of equilibrium occurs on the common zero level of the two integrals. Its type gives the local elliptic and hyperbolic directions of the singular fiber considered in their two-soliton example.",
+      "statement": "Determine all rank-zero equilibria on $X$ and classify their nondegeneracy and Williamson type. C2 predicts a unique saddle–saddle equilibrium for the potential illustrated in Figure 3.\n\nProve the following classification of the stated quintic family. The only rank-zero equilibrium on $X$ is $(u,v,p_u,p_v)=(a+b,ab,0,0)$. In linear symplectic coordinates $(q_a,q_b,\\pi_a,\\pi_b)$ on the tangent space there, the quadratic parts of $H$ and $F$ are two linearly independent combinations of\n$$E_a=\\tfrac12(\\pi_a^2-\\varepsilon_a q_a^2),\\qquad E_b=\\tfrac12(\\pi_b^2-\\varepsilon_b q_b^2),\\qquad\n\\varepsilon_a=\\operatorname{sgn}\\bigl(k(a-c)\\bigr),\\qquad \\varepsilon_b=\\operatorname{sgn}\\bigl(k(b-c)\\bigr).$$\nEach positive sign gives one hyperbolic block and each negative sign gives one elliptic block. This yields the saddle–saddle type in the Figure 3 case, where the two double roots are approached through intervals of real separated motion.",
+      "title": "Rank-zero equilibrium of the Benenti quintic zero fiber"
+    },
+    "zh": {
+      "contribution": "目标在整个实余切相空间中定位共同零能级上唯一的秩零点，并给出两积分二次部分的联合辛正规形。每个二重根对应一个符号，图示势函数对应两个双曲块。",
+      "credit": "Alexey V. Bolsinov、Andrey Yu. Konyaev 和 Vladimir S. Matveev 在其 2026 年预印本的例 3.2、第 3 题子问 P2 中提出平衡点类型问题，在 C2 中猜想其唯一性和双鞍类型。",
+      "motivation": "作者询问两积分共同零能级上的平衡点类型。判定该点的椭圆与双曲方向，有助于理解原文双孤子例子的奇异纤维在平衡点附近的结构。",
+      "statement": "求出 $X$ 上的全部秩零平衡点，并判定其非退化性和 Williamson 型。原文 C2 猜想，图 3 所示势函数对应的纤维恰有一个鞍–鞍型平衡点。\n\n证明对上述五次势函数族成立的分类。$X$ 上唯一的秩零平衡点为 $(u,v,p_u,p_v)=(a+b,ab,0,0)$。在该点切空间上的某组线性辛坐标 $(q_a,q_b,\\pi_a,\\pi_b)$ 下，$H$ 和 $F$ 的二次部分是下列两个二次型的线性无关组合\n$$E_a=\\tfrac12(\\pi_a^2-\\varepsilon_a q_a^2),\\qquad E_b=\\tfrac12(\\pi_b^2-\\varepsilon_b q_b^2),\\qquad\n\\varepsilon_a=\\operatorname{sgn}\\bigl(k(a-c)\\bigr),\\qquad \\varepsilon_b=\\operatorname{sgn}\\bigl(k(b-c)\\bigr).$$\n每个正号对应一个双曲块，每个负号对应一个椭圆块。图 3 中两个二重根均可由实分离运动所在的区间趋近，故为鞍–鞍型。",
+      "title": "Benenti 五次势系统零纤维的秩零平衡点"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-215934-8D8C-BenentiQuinticRankZeroEquilibrium",
+  "review_scope": {
+    "boundary_cases": "The polynomial definitions include the repeated-root stratum and the negative-discriminant region. The two nonzero sign arguments and distinct double roots make the proposed local block comparison well-defined.",
+    "correspondence": {
+      "conclusion": "The target gives a two-way characterization of rank zero on the common zero fiber and the existence of a simultaneous symplectic normal form with an invertible coefficient matrix. Each sign fixes the type of its corresponding block.",
+      "correspondence": "The companion tuple encodes the configuration of the two double roots and zero momenta. The two block signs specialize to hyperbolic signs for the graph branch, so the sign classification supplies the type predicted in C2 and the projection described there.",
+      "definitions": "Example 3.2 specifies the Hamiltonian and commuting first integral in equations 25 and 26. Dividing the potential by the companion characteristic polynomial reproduces both potential terms and gives one polynomial definition on all real companion coordinates.",
+      "hypotheses": "The system has one component and two degrees of freedom. The potential is a real quintic with a nonzero leading coefficient, two ordered distinct real double roots and one remaining distinct real root.",
+      "reviewer": "site-review-q-fWCW6hdsFyDcLmojfOGJD1B7yUfnFWL58cLWMqZE4",
+      "scope": "P2 is an independently stated equilibrium question within Problem 3. The target quantifies over the real quintics of the stated algebraic family and recovers the saddle–saddle instance of C2 for the illustrated potential. The other numbered questions on topology, orbits, dynamics and projection remain distinct research questions.",
+      "source_statement": "Problem 3 on page 23 of the fixed arXiv version explicitly asks in P2 for the type and nondegeneracy of the equilibrium on the zero fiber. C2 on page 24 specifies uniqueness, saddle–saddle type for the illustrated potential and the projection marked A."
+    },
+    "dependencies": "The statement uses the definitions of Example 3.2 and the precise question and prediction in P2 and C2. The two passages of C4 identify the Figure 3 intervals. The statement does not assume the topological or dynamical predictions.",
+    "domains": "All four phase coordinates are real and vary freely. Only the comparison with the separated formulas uses distinct real roots. The rank-zero equivalence covers the full common zero fiber.",
+    "nonvacuity": "For double roots zero and one, simple root two and leading coefficient negative one, the data satisfy all assumptions. The proposed equivalence requires the resulting designated point to belong to the fiber and to be rank zero.",
+    "preparer": "site-publication-71b2d700cf5a9797efe0a90d94d8dd016c51d679",
+    "reviewer": "site-review-q-fWCW6hdsFyDcLmojfOGJD1B7yUfnFWL58cLWMqZE4",
+    "source_sha256": "cb1ec109f54a06820838508752f26cc1f7f16c3538390c4c6a216d22904db285",
+    "target_digest": "4db27d478d32ebcc77836fdbd857ac5012450d5aba08064029e294be74f49733"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Alexey V. Bolsinov",
+      "Andrey Yu. Konyaev",
+      "Vladimir S. Matveev"
+    ],
+    "locator": "Section 3, Example 3.2, Problem 3, P2 on p. 23 and C2 on p. 24. Equations (25) and (26) on p. 22.",
+    "path": "README.md",
+    "prior_credit": "Bolsinov, Konyaev and Matveev ask for the equilibrium type in P2 and predict uniqueness and saddle–saddle type in C2 for the illustrated potential. The two-sign formulation records the type throughout the real quintic family stated in Example 3.2.",
+    "revision": "71b2d700cf5a9797efe0a90d94d8dd016c51d679",
+    "sha256": "cb1ec109f54a06820838508752f26cc1f7f16c3538390c4c6a216d22904db285"
+  },
+  "source_digest": "cb1ec109f54a06820838508752f26cc1f7f16c3538390c4c6a216d22904db285",
+  "sources": {
+    "README.md": {
+      "sha256": "cb1ec109f54a06820838508752f26cc1f7f16c3538390c4c6a216d22904db285"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let Phase := Fin 4 → ℝ\n  let potential (k a b c : ℝ) : Polynomial ℝ :=\n    Polynomial.C k * (Polynomial.X - Polynomial.C a) ^ 2 *\n      (Polynomial.X - Polynomial.C b) ^ 2 * (Polynomial.X - Polynomial.C c)\n\n  let separationRemainder (R : Polynomial ℝ) (u v : ℝ) : Polynomial ℝ :=\n    R.modByMonic (Polynomial.X ^ 2 - Polynomial.C u * Polynomial.X + Polynomial.C v)\n\n  let hamiltonian (R : Polynomial ℝ) (z : Phase) : ℝ :=\n    -z 2 * z 3 - z 0 * (z 3)^2 / 2 -\n      (separationRemainder R (z 0) (z 1)).coeff 1 / 2\n\n  let firstIntegral (R : Polynomial ℝ) (z : Phase) : ℝ :=\n    ((z 2)^2 + 2 * z 0 * z 2 * z 3 + ((z 0)^2 - z 1) * (z 3)^2 -\n      (separationRemainder R (z 0) (z 1)).coeff 0) / 2\n\n  let coordinateDerivative (f : Phase → ℝ) (i : Fin 4) (z : Phase) : ℝ :=\n    deriv (fun t : ℝ => f (fun j => z j + (if j = i then t else 0))) 0\n\n  let rankZeroOnFiber (R : Polynomial ℝ) (z : Phase) : Prop :=\n    hamiltonian R z = 0 ∧ firstIntegral R z = 0 ∧\n      ∀ i : Fin 4, coordinateDerivative (hamiltonian R) i z = 0 ∧\n        coordinateDerivative (firstIntegral R) i z = 0\n\n  let doubleRootPoint (a b : ℝ) : Phase := ![a + b, a * b, 0, 0]\n\n  let symplecticForm (z w : Phase) : ℝ :=\n    z 0 * w 2 + z 1 * w 3 - z 2 * w 0 - z 3 * w 1\n\n  let quadraticPart (f : Phase → ℝ) (z w : Phase) : ℝ :=\n    (Finset.sum (Finset.univ : Finset (Fin 4)) (fun i =>\n      Finset.sum (Finset.univ : Finset (Fin 4)) (fun j =>\n        coordinateDerivative (coordinateDerivative f i) j z * w i * w j))) / 2\n\n  let modeEnergy (sign q p : ℝ) : ℝ :=\n    (p^2 - sign * q^2) / 2\n\n  let hasWilliamsonForm (R : Polynomial ℝ) (z : Phase) (signA signB : ℝ) : Prop :=\n    ∃ (linearChange : Phase ≃ₗ[ℝ] Phase) (hA hB fA fB : ℝ),\n      (∀ x y, symplecticForm (linearChange x) (linearChange y) = symplecticForm x y) ∧\n      hA * fB - hB * fA ≠ 0 ∧\n      ∀ w : Phase,\n        let energyA := modeEnergy signA (w 0) (w 2)\n        let energyB := modeEnergy signB (w 1) (w 3)\n        quadraticPart (hamiltonian R) z (linearChange w) = hA * energyA + hB * energyB ∧\n        quadraticPart (firstIntegral R) z (linearChange w) = fA * energyA + fB * energyB\n\n  let modeSign (r : ℝ) : ℝ := if 0 < r then 1 else -1\n  ∀ k a b c : ℝ, k ≠ 0 → a < b → c ≠ a → c ≠ b →\n    let R := potential k a b c\n    (∀ z : Phase, rankZeroOnFiber R z ↔ z = doubleRootPoint a b) ∧\n      hasWilliamsonForm R (doubleRootPoint a b)\n        (modeSign (k * (a - c))) (modeSign (k * (b - c)))\n",
+    "state": "preparing",
+    "target_digest": "4db27d478d32ebcc77836fdbd857ac5012450d5aba08064029e294be74f49733"
+  },
+  "target_id": "proposition"
+}
